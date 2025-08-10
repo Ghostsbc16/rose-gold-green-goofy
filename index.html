@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Ghost ♥ D — Rose-Gold Green Goofy</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&family=Comfortaa:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --rose1:#ffd9d2;   /* pale rose */
+    --rose2:#ffd1c2;   /* soft rose */
+    --rgold:#ffb4a2;   /* rose-gold */
+    --g1:#b8f1c6;      /* mint green */
+    --g2:#8de0a7;      /* soft green */
+    --accent:#ff8fb1;
+    --ink:#0b2b1d;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;background:linear-gradient(135deg,var(--rose1),#f6fff1 40%, var(--g1));font-family:Nunito,system-ui,-apple-system,Segoe UI,Roboto;overflow:hidden;color:var(--ink)}
+  .bgwaves{position:fixed;inset:0;z-index:-3;background:
+    radial-gradient(800px 400px at 10% 20%, rgba(255,180,160,0.18), transparent),
+    radial-gradient(700px 350px at 90% 80%, rgba(140,230,170,0.12), transparent);
+    filter: blur(18px);opacity:0.95}
+  .stage{height:100vh;display:flex;align-items:center;justify-content:center;padding:18px}
+  .card{width:min(1100px,96vw);display:grid;grid-template-columns:1fr 340px;gap:18px;align-items:start}
+  @media(max-width:980px){.card{grid-template-columns:1fr}}
+  .left{
+    background: linear-gradient(180deg, rgba(255,255,255,0.75), rgba(255,255,255,0.9));
+    border-radius:18px;padding:22px;min-height:520px;position:relative;overflow:hidden;
+    box-shadow: 0 12px 40px rgba(11,43,29,0.08), 0 6px 22px rgba(255,156,142,0.08);
+    border:1px solid rgba(255,180,160,0.5)
+  }
+  .badge{font-family:Comfortaa,Segoe UI,Arial;display:inline-block;padding:10px 14px;border-radius:14px;background:linear-gradient(90deg,var(--rgold),#fff1ea);color:var(--ink);font-weight:900;box-shadow:0 8px 26px rgba(255,160,140,0.12)}
+  h1{font-family:Comfortaa,Georgia,serif;font-size:40px;margin:10px 0;color:var(--ink);letter-spacing:0.02em;text-shadow:0 6px 30px rgba(255,180,160,0.06)}
+  p.lead{margin:6px 0;color:#35543a;font-weight:800}
+  .start{margin-top:16px;padding:12px 18px;border-radius:14px;border:none;background:linear-gradient(90deg,var(--rgold),#fff9ee);font-weight:900;color:var(--ink);cursor:pointer;box-shadow:0 10px 30px rgba(255,140,120,0.12)}
+  .start:active{transform:translateY(1px)}
+  .bubbles{position:absolute;inset:0;pointer-events:none;z-index:6}
+  .sticker{position:absolute;border-radius:12px;padding:8px 10px;background:linear-gradient(90deg,#fff9f8,#fff);box-shadow:0 8px 26px rgba(0,0,0,0.08);font-weight:900}
+  .cute-bunny{position:absolute;left:18px;bottom:18px;width:160px;height:160px;pointer-events:none}
+
+  /* right panel */
+  .panel{padding:16px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.85),rgba(255,255,255,0.92));border:1px solid rgba(200,200,200,0.18)}
+  .panel h3{margin:0;color:var(--ink);font-weight:900}
+  .panel label{display:block;margin-top:12px;font-weight:800;color:#3a5a43;font-size:13px}
+  input[type="text"]{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(0,0,0,0.06);margin-top:6px;font-weight:900}
+  .panel .btn{margin-top:10px;padding:10px;border-radius:10px;border:none;cursor:pointer;font-weight:900}
+  .btn-rose{background:linear-gradient(90deg,var(--rgold),#ffdcd0);color:var(--ink)}
+  .btn-green{background:linear-gradient(90deg,var(--g2),#d4ffee);color:var(--ink)}
+
+  /* popup */
+  .popup{
+    position:fixed;left:50%;top:14%;transform:translateX(-50%);z-index:999;pointer-events:none;padding:12px 18px;border-radius:16px;background:linear-gradient(90deg,#fff,#fff9);color:var(--ink);font-weight:900;box-shadow:0 12px 40px rgba(0,0,0,0.12);opacity:0;transition:all .28s
+  }
+
+  /* finale */
+  .finale{
+    position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(.9);z-index:999;pointer-events:none;text-align:center;opacity:0;
+    transition:all .45s cubic-bezier(.2,.9,.2,1)
+  }
+  .finale h1{font-size:84px;margin:0;color:var(--rgold);text-shadow:0 16px 50px rgba(255,170,150,0.22);font-family:Comfortaa}
+  .finale p{font-size:20px;margin-top:8px;color:var(--g2);font-weight:900}
+
+  /* confetti canvas */
+  canvas#confetti{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:800}
+
+  /* small responsive */
+  @media(max-width:820px){ .card{grid-template-columns:1fr} .finale h1{font-size:48px} }
+</style>
+</head>
+<body>
+  <div class="bgwaves" aria-hidden></div>
+  <canvas id="confetti"></canvas>
+
+  <div class="stage">
+    <div class="card" role="main" aria-label="Goofy rose-gold green love">
+      <section class="left" id="left">
+        <span class="badge">For D</span>
+        <h1>Ghost's Rose-Gold Green Chaos</h1>
+        <p class="lead">A goofy little thing made by Ghost. Click the button and let strange compliments commence.</p>
+        <button id="go" class="start">Begin the Goof</button>
+
+        <!-- stickers -->
+        <div id="sticker1" class="sticker" style="right:18%;top:20%">SPARKLE</div>
+        <div id="sticker2" class="sticker" style="left:22%;top:38%">YUM</div>
+
+        <!-- bunny -->
+        <div class="cute-bunny" aria-hidden>
+          <svg viewBox="0 0 200 200" width="100%" height="100%">
+            <g transform="translate(12,6)">
+              <ellipse cx="88" cy="120" rx="56" ry="44" fill="#fff"/>
+              <ellipse cx="60" cy="72" rx="20" ry="34" fill="#fff" />
+              <ellipse cx="116" cy="68" rx="20" ry="34" fill="#fff" />
+              <ellipse cx="86" cy="116" rx="44" ry="30" fill="#ffdcd0" opacity="0.9"/>
+              <circle cx="74" cy="110" r="5" fill="#ff8fb1"/>
+              <circle cx="98" cy="110" r="5" fill="#ff8fb1"/>
+              <path d="M86 126 q5 7 12 0" stroke="#ff8fb1" stroke-width="3" fill="none" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+
+      </section>
+
+      <aside class="panel" id="panel">
+        <h3>Control the chaos</h3>
+
+        <label>Your name</label>
+        <input id="you" type="text" value="Ghost" autocomplete="off">
+
+        <label>Her name</label>
+        <input id="her" type="text" value="D" autocomplete="off">
+
+        <label>Compliment level</label>
+        <div style="display:flex;gap:8px">
+          <button id="mild" class="panel btn btn-rose">Mild</button>
+          <button id="wild" class="panel btn btn-green">Wild</button>
+        </div>
+
+        <label>Quick actions</label>
+        <button id="pop" class="panel btn btn-rose">Pop Compliment</button>
+        <button id="boom" class="panel btn btn-green">Final Rose-Green Boom</button>
+
+        <p style="margin-top:12px;font-size:12px;color:#35543a;font-weight:800">Tip: click "Begin the Goof" then press Pop to spam silly lines during the call.</p>
+      </aside>
+    </div>
+  </div>
+
+  <div id="popup" class="popup" role="status" aria-live="polite">D, you're shinier than rose gold ✨</div>
+  <div id="finale" class="finale" role="dialog" aria-hidden="true">
+    <h1>I LOVE YOU D</h1>
+    <p>— Ghost (chaos-certified)</p>
+  </div>
+
+<script>
+  // names & elements
+  const goBtn = document.getElementById('go');
+  const popBtn = document.getElementById('pop');
+  const boomBtn = document.getElementById('boom');
+  const popup = document.getElementById('popup');
+  const finale = document.getElementById('finale');
+  const youInput = document.getElementById('you');
+  const herInput = document.getElementById('her');
+  const mild = document.getElementById('mild'), wild = document.getElementById('wild');
+
+  // confetti canvas
+  const canvas = document.getElementById('confetti');
+  const ctx = canvas.getContext('2d');
+  function resize(){ canvas.width = innerWidth; canvas.height = innerHeight; }
+  resize(); addEventListener('resize', resize);
+  let pieces = [];
+
+  // WebAudio boing/pop (no external files)
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  const audioCtx = new AudioCtx();
+  function boing(volume=0.6, pitch=1.2){
+    try {
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(600 * pitch, audioCtx.currentTime);
+      g.gain.setValueAtTime(volume, audioCtx.currentTime);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start();
+      o.frequency.exponentialRampToValueAtTime(200 * pitch, audioCtx.currentTime + 0.24);
+      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.28);
+      o.stop(audioCtx.currentTime + 0.3);
+    } catch(e){ /* safari autoplay might block until user interacts */ }
+  }
+
+  // gentle rose-gold music (free pixabay file)
+  const music = new Audio('https://cdn.pixabay.com/download/audio/2023/07/18/audio_a0e3ed8770.mp3?filename=gentle-piano-melody-12742.mp3');
+  music.loop = true; music.volume = 0.75;
+
+  // compliments (rose-gold green flavor)
+  const compliments = [
+    "You're shinier than rose gold ✨",
+    "D, your smile out-sparkles every bauble 🎀",
+    "If cute had an aura you'd be a chandelier 💫",
+    "Ghost says: you're greener than envy but prettier 🌿",
+    "You make my heart tingle like warm cocoa ☕️",
+    "Certified delight: D (level: adorable) 🏅",
+    "You + me = ultra cozy chaos 🧸",
+    "Your laugh is my favorite ringtone 🔔",
+    "If hugs were currency, you'd be infinite ❤️"
+  ];
+
+  function randomCompliment(){
+    const name = herInput.value.trim() || 'D';
+    const raw = compliments[Math.floor(Math.random()*compliments.length)];
+    return raw.replace(/\bD\b/g, name);
+  }
+
+  // show popup compliment
+  let popupTimer = null;
+  function showPopup(text, duration=2000){
+    popup.textContent = text;
+    popup.style.opacity = '1';
+    popup.style.transform = 'translateY(0)';
+    if(popupTimer) clearTimeout(popupTimer);
+    popupTimer = setTimeout(()=>{ popup.style.opacity='0'; popup.style.transform='translateY(-8px)'; }, duration);
+  }
+
+  // spawn rose-gold + green floaty stickers
+  function spawnFloat(){
+    const el = document.createElement('div');
+    el.className = 'sticker small';
+    el.style.left = (8 + Math.random()*82) + 'vw';
+    el.style.top = (12 + Math.random()*68) + 'vh';
+    el.style.background = Math.random() > 0.5 ? 'linear-gradient(90deg,#fff6f4,#fff1ea)' : 'linear-gradient(90deg,#f1fff4,#eaffea)';
+    el.style.color = '#1b3a2a';
+    el.style.padding = '8px 10px';
+    el.textContent = Math.random() > 0.5 ? '✧' : '💚';
+    el.style.borderRadius = '12px';
+    el.style.opacity = '0';
+    el.style.position = 'fixed';
+    el.style.zIndex = '40';
+    document.body.appendChild(el);
+    el.animate([
+      { transform: 'translateY(0) scale(.6)', opacity: 0 },
+      { transform: 'translateY(-120px) scale(1)', opacity: 1 },
+      { transform: 'translateY(-260px) scale(.85)', opacity: 0 }
+    ], { duration: 3000 + Math.random()*2000, easing: 'cubic-bezier(.2,.7,.2,1)'});
+    setTimeout(()=> el.remove(), 3400 + Math.random()*2000);
+  }
+
+  // confetti pieces
+  function spawnConfetti(n=140){
+    pieces = [];
+    for(let i=0;i<n;i++){
+      pieces.push({
+        x: Math.random()*canvas.width,
+        y: -Math.random()*400,
+        w: 6 + Math.random()*12,
+        h: 6 + Math.random()*12,
+        dx: (Math.random()-0.5)*6,
+        dy: 2 + Math.random()*6,
+        rot: Math.random()*360,
+        dr: (Math.random()-0.5)*12,
+        color: ['#ffb4a2','#ffefd8','#b8f1c6','#8de0a7','#ffd6b8'][Math.floor(Math.random()*5)]
+      });
+    }
+    requestAnimationFrame(confettiLoop);
+  }
+  function confettiLoop(){
+    ctx.clearRect(0,0,canvas.width, canvas.height);
+    for(let i=pieces.length-1;i>=0;i--){
+      const p = pieces[i];
+      p.x += p.dx; p.y += p.dy; p.rot += p.dr; p.dy += 0.03;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot*Math.PI/180);
+      ctx.fillStyle = p.color; ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+      ctx.restore();
+      if(p.y > canvas.height + 40) pieces.splice(i,1);
+    }
+    if(pieces.length) requestAnimationFrame(confettiLoop);
+  }
+
+  // rapid-fire pop action
+  function popCompliment(count=1){
+    for(let i=0;i<count;i++){
+      setTimeout(()=>{ showPopup(randomCompliment()); boing(0.6, 1 + Math.random()*0.4); spawnFloat(); }, i*260);
+    }
+  }
+
+  // final blast
+  function finalBoom(){
+    // play music if allowed
+    try{ music.currentTime = 0; music.play().catch(()=>{}); } catch(e){}
+    spawnConfetti(220);
+    boing(0.9, 0.9);
+    // show final message
+    finale.style.opacity = '1';
+    finale.style.transform = 'translate(-50%,-50%) scale(1)';
+    // animate finale color pulse
+    finale.animate([{transform:'translate(-50%,-50%) scale(.95)'},{transform:'translate(-50%,-50%) scale(1.03)'},{transform:'translate(-50%,-50%) scale(1)'}],{duration:900,iterations:2});
+    // sprinkle floats
+    for(let i=0;i<18;i++) setTimeout(spawnFloat, i*140);
+  }
+
+  // attach handlers
+  goBtn.addEventListener('click', ()=>{
+    // ensure AudioContext resumed by user gesture
+    if(audioCtx.state === 'suspended') audioCtx.resume();
+    popCompliment(2);
+    spawnConfetti(120);
+    try{ music.currentTime = 0; music.play().catch(()=>{}); } catch(e){}
+  });
+
+  popBtn.addEventListener('click', ()=> {
+    boing(0.55, 1.2);
+    popCompliment(3);
+  });
+
+  boomBtn.addEventListener('click', ()=> {
+    finalBoom();
+  });
+
+  mild.addEventListener('click', ()=> { popCompliment(2); });
+  wild.addEventListener('click', ()=> { popCompliment(6); boing(0.9, 0.8); spawnConfetti(180); });
+
+  // periodically spawn small floats
+  setInterval(()=>{ if(Math.random() > 0.6) spawnFloat(); }, 800);
+
+  // small keyboard shortcuts while on call
+  window.addEventListener('keydown', (e)=>{
+    if(e.key === 'p') popCompliment(4);
+    if(e.key === 'b') finalBoom();
+    if(e.key === 'm') { if(music.paused) music.play().catch(()=>{}); else music.pause(); }
+  });
+
+  // playful hint: change sticker text occasionally
+  const s1 = document.getElementById('sticker1');
+  const s2 = document.getElementById('sticker2');
+  setInterval(()=> { s1.textContent = ['SPARKLE','YAY!','SQUEE','WOW'][Math.floor(Math.random()*4)]; s2.textContent = ['YUM','POOF','BOOP','OMG'][Math.floor(Math.random()*4)]; }, 2000);
+</script>
+</body>
+</html>
